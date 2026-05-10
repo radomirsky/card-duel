@@ -1,0 +1,345 @@
+[gd_scene load_steps=17 format=3 uid="uid://b7u7w5qk2h0l8"]
+
+[ext_resource type="Script" path="res://scripts/Game.gd" id="1_game"]
+[ext_resource type="Script" path="res://scripts/Player.gd" id="2_player"]
+[ext_resource type="Script" path="res://scripts/Enemy.gd" id="3_enemy"]
+[ext_resource type="Script" path="res://scripts/EeeNpc.gd" id="4_eee_npc"]
+[ext_resource type="Texture2D" path="res://assets/еее.png" id="5_tex_eee"]
+[ext_resource type="Texture2D" path="res://assets/враг.png" id="6_tex_enemy"]
+[ext_resource type="Texture2D" path="res://assets/дождь.png" id="7_tex_rain"]
+[ext_resource type="Texture2D" path="res://assets/поле.png" id="8_tex_field"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(96, 328)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_attack"]
+size = Vector2(44, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enemy"]
+size = Vector2(96, 328)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(920, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(48, 540)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_talk"]
+size = Vector2(130, 220)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_npc_block"]
+size = Vector2(44, 88)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+bg_color = Color(0.08, 0.08, 0.09, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.35, 0.38, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialogue"]
+bg_color = Color(0.1, 0.1, 0.12, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.45, 0.55, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_game")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Backdrop" type="ColorRect" parent="World"]
+z_index = -2
+offset_left = -480.0
+offset_top = -120.0
+offset_right = 480.0
+offset_bottom = 360.0
+color = Color(0.14, 0.15, 0.18, 1)
+
+[node name="BattleField" type="Sprite2D" parent="World"]
+visible = false
+z_index = -2
+position = Vector2(0, 40)
+scale = Vector2(5.6, 5.6)
+texture = ExtResource("8_tex_field")
+centered = true
+
+[node name="FloorVisual" type="ColorRect" parent="World"]
+z_index = -1
+offset_left = -460.0
+offset_top = 292.0
+offset_right = 460.0
+offset_bottom = 360.0
+color = Color(0.18, 0.19, 0.22, 1)
+
+[node name="FloorBody" type="StaticBody2D" parent="World"]
+position = Vector2(0, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/FloorBody"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="WallLeft" type="StaticBody2D" parent="World"]
+position = Vector2(-482, 140)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WallLeft"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="WallRight" type="StaticBody2D" parent="World"]
+position = Vector2(482, 140)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WallRight"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="WallVisualLeft" type="ColorRect" parent="World"]
+z_index = -1
+offset_left = -506.0
+offset_top = -130.0
+offset_right = -458.0
+offset_bottom = 360.0
+color = Color(0.22, 0.22, 0.26, 1)
+
+[node name="WallVisualRight" type="ColorRect" parent="World"]
+z_index = -1
+offset_left = 458.0
+offset_top = -130.0
+offset_right = 506.0
+offset_bottom = 360.0
+color = Color(0.22, 0.22, 0.26, 1)
+
+[node name="EeeNpc" type="Node2D" parent="World"]
+position = Vector2(-260, 292)
+script = ExtResource("4_eee_npc")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/EeeNpc"]
+scale = Vector2(4, 4)
+texture = ExtResource("5_tex_eee")
+centered = true
+
+[node name="NpcBlock" type="StaticBody2D" parent="World/EeeNpc"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/EeeNpc/NpcBlock"]
+position = Vector2(0, -44)
+shape = SubResource("RectangleShape2D_npc_block")
+
+[node name="TalkZone" type="Area2D" parent="World/EeeNpc"]
+collision_layer = 0
+collision_mask = 1
+monitoring = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/EeeNpc/TalkZone"]
+position = Vector2(0, -90)
+shape = SubResource("RectangleShape2D_talk")
+
+[node name="Player" type="CharacterBody2D" parent="World"]
+z_index = 1
+position = Vector2(0, 292)
+floor_stop_on_slope = true
+floor_max_angle = 0.872665
+script = ExtResource("2_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Player"]
+position = Vector2(0, -164)
+shape = SubResource("RectangleShape2D_player")
+
+[node name="Visual" type="Node2D" parent="World/Player"]
+
+[node name="Legs" type="Node2D" parent="World/Player/Visual"]
+
+[node name="LeftLeg" type="Polygon2D" parent="World/Player/Visual/Legs"]
+polygon = PackedVector2Array(-3, -12, 3, -12, 3, 12, -3, 12)
+color = Color(0.05, 0.05, 0.05, 1)
+
+[node name="RightLeg" type="Polygon2D" parent="World/Player/Visual/Legs"]
+polygon = PackedVector2Array(-3, -12, 3, -12, 3, 12, -3, 12)
+color = Color(0.05, 0.05, 0.05, 1)
+
+[node name="BodySprite" type="Sprite2D" parent="World/Player/Visual"]
+scale = Vector2(4, 4)
+texture = ExtResource("5_tex_eee")
+centered = true
+
+[node name="AttackArea" type="Area2D" parent="World/Player/Visual"]
+monitorable = false
+
+[node name="AttackShape" type="CollisionShape2D" parent="World/Player/Visual/AttackArea"]
+shape = SubResource("RectangleShape2D_attack")
+
+[node name="AttackTimer" type="Timer" parent="World/Player"]
+one_shot = true
+
+[node name="CooldownTimer" type="Timer" parent="World/Player"]
+one_shot = true
+
+[node name="HPBar" type="TextureProgressBar" parent="World/Player"]
+offset_left = -48.0
+offset_top = -428.0
+offset_right = 48.0
+offset_bottom = -418.0
+min_value = 0.0
+max_value = 10.0
+value = 10.0
+fill_mode = 0
+tint_progress = Color(0.2, 0.95, 0.35, 1)
+tint_under = Color(0.12, 0.12, 0.12, 1)
+
+[node name="Camera2D" type="Camera2D" parent="World/Player"]
+position = Vector2(0, -152)
+zoom = Vector2(0.88, 0.88)
+position_smoothing_enabled = true
+position_smoothing_speed = 12.0
+limit_left = -520
+limit_top = -680
+limit_right = 520
+limit_bottom = 520
+limit_smoothed = true
+
+[node name="Enemy" type="CharacterBody2D" parent="World"]
+z_index = 1
+position = Vector2(240, 292)
+script = ExtResource("3_enemy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Enemy"]
+position = Vector2(0, -164)
+shape = SubResource("RectangleShape2D_enemy")
+
+[node name="Visual" type="Node2D" parent="World/Enemy"]
+
+[node name="BodySprite" type="Sprite2D" parent="World/Enemy/Visual"]
+scale = Vector2(4, 4)
+texture = ExtResource("6_tex_enemy")
+centered = true
+
+[node name="CooldownTimer" type="Timer" parent="World/Enemy"]
+one_shot = true
+
+[node name="HPBar" type="TextureProgressBar" parent="World/Enemy"]
+offset_left = -48.0
+offset_top = -428.0
+offset_right = 48.0
+offset_bottom = -418.0
+min_value = 0.0
+max_value = 12.0
+value = 12.0
+fill_mode = 0
+tint_progress = Color(1, 0.35, 0.25, 1)
+tint_under = Color(0.12, 0.12, 0.12, 1)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="PanelContainer" parent="HUD"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 460.0
+offset_bottom = 120.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Panel"]
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 432.0
+offset_bottom = 96.0
+
+[node name="PlayerHP" type="Label" parent="HUD/Panel/VBox"]
+text = "Игрок HP: 10/10"
+
+[node name="EnemyHP" type="Label" parent="HUD/Panel/VBox"]
+visible = false
+text = "Враг  HP: 12/12"
+
+[node name="Hint" type="Label" parent="HUD/Panel/VBox"]
+text = "Подойди к Еее. A/D — ходьба, пробел — прыжок."
+
+[node name="CardHand" type="MarginContainer" parent="HUD"]
+anchors_preset = 12
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -118.0
+offset_right = -16.0
+offset_bottom = -12.0
+
+[node name="CardPanel" type="PanelContainer" parent="HUD/CardHand"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="HBox" type="HBoxContainer" parent="HUD/CardHand/CardPanel"]
+layout_mode = 2
+
+[node name="CardCaption" type="Label" parent="HUD/CardHand/CardPanel/HBox"]
+layout_mode = 2
+text = "Карта дождя:"
+
+[node name="RainCardIcon" type="TextureRect" parent="HUD/CardHand/CardPanel/HBox"]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("7_tex_rain")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DialogueLayer" type="CanvasLayer" parent="."]
+layer = 100
+visible = false
+
+[node name="Dim" type="ColorRect" parent="DialogueLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Panel" type="PanelContainer" parent="DialogueLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = -130.0
+offset_right = 340.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialogue")
+
+[node name="Margin" type="MarginContainer" parent="DialogueLayer/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="DialogueLayer/Panel/Margin"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="DialogueLayer/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Еее"
+
+[node name="Text" type="Label" parent="DialogueLayer/Panel/Margin/VBox"]
+layout_mode = 2
+autowrap_mode = 3
+text = "..."
+
+[node name="AdvanceHint" type="Label" parent="DialogueLayer/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Enter или E — дальше"
+
+[connection signal="body_entered" from="World/Player/Visual/AttackArea" to="World/Player" method="_on_attack_body_entered"]

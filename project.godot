@@ -1,0 +1,73 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="card duel"
+config/features=PackedStringArray("4.6", "Forward Plus")
+config/icon="res://icon.svg"
+run/main_scene="res://scenes/Main.tscn"
+
+[input]
+
+attack={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":70,"keycode":70,"pressed":false,"shift_pressed":false,"alt_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"echo":false)]
+}
+
+jump={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":32,"keycode":32,"pressed":false,"shift_pressed":false,"alt_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"echo":false)]
+}
+
+interact={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":69,"keycode":69,"pressed":false,"shift_pressed":false,"alt_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"echo":false)]
+}
+
+ui_up={
+"deadzone": 0.5,
+"events": [
+Object(InputEventKey,"physical_keycode":87,"keycode":87,"pressed":false,"shift_pressed":false,"alt_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"echo":false),
+Object(InputEventKey,"physical_keycode":16777232,"keycode":16777232,"pressed":false,"shift_pressed":false,"alt_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"echo":false)
+]
+}
+
+ui_down={
+"deadzone": 0.5,
+"events": [
+Object(InputEventKey,"physical_keycode":83,"keycode":83,"pressed":false,"shift_pressed":false,"alt_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"echo":false),
+Object(InputEventKey,"physical_keycode":16777234,"keycode":16777234,"pressed":false,"shift_pressed":false,"alt_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"echo":false)
+]
+}
+
+ui_left={
+"deadzone": 0.5,
+"events": [
+Object(InputEventKey,"physical_keycode":65,"keycode":65,"pressed":false,"shift_pressed":false,"alt_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"echo":false),
+Object(InputEventKey,"physical_keycode":16777231,"keycode":16777231,"pressed":false,"shift_pressed":false,"alt_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"echo":false)
+]
+}
+
+ui_right={
+"deadzone": 0.5,
+"events": [
+Object(InputEventKey,"physical_keycode":68,"keycode":68,"pressed":false,"shift_pressed":false,"alt_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"echo":false),
+Object(InputEventKey,"physical_keycode":16777233,"keycode":16777233,"pressed":false,"shift_pressed":false,"alt_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"echo":false)
+]
+}
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
